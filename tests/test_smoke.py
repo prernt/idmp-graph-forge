@@ -1,1 +1,5 @@
-def test_import(): import forge
+import forge
+
+
+def test_main_exists() -> None:
+    assert callable(forge.main)
