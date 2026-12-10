@@ -1,2 +1,5 @@
+from forge.cli import app
+
+
 def main() -> None:
-    print("Hello from forge!")
+    app()
