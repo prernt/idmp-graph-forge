@@ -1,7 +1,7 @@
 [project]
 name = "forge"
 version = "0.1.0"
-description = ""
+description = "Pipeline that harmonises public EMA and FDA medicinal product data into an IDMP-O knowledge graph, with quality checks and SPARQL queries."
 readme = "README.md"
 authors = [
     { name = "Prerna", email = "the.prerna02@gmail.com" }
