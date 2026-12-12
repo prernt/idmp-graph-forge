@@ -7,6 +7,7 @@ import pytest
 
 from forge.ingest import latest_snapshot, snapshot, uniis_from_ndc
 
+
 def fake_client(status: int, body: bytes) -> httpx.Client:
     transport = httpx.MockTransport(lambda request: httpx.Response(status, content=body))
     return httpx.Client(transport=transport)

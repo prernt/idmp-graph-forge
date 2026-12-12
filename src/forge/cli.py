@@ -3,13 +3,14 @@
 import json
 
 import typer
-from forge.ingest import latest_snapshot, snapshot, uniis_from_ndc
+
 from forge.config import (
     EMA_MEDICINES_URL,
     OPENFDA_NDC_URL,
     OPENFDA_SUBSTANCE_URL,
     SUBSTANCES,
 )
+from forge.ingest import latest_snapshot, snapshot, uniis_from_ndc
 
 app = typer.Typer(help="IDMP Graph Forge pipeline")
 ingest_app = typer.Typer(help="Download raw source data")
