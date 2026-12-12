@@ -38,3 +38,18 @@ def snapshot(
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
     return path
+
+
+def latest_snapshot(source: str, filename: str, root: Path = Path("data/raw")) -> Path:
+    """Newest snapshot of a file. Folders are named by timestamp, so sorting works."""
+    matches = sorted((root / source).glob(f"*/{filename}"))
+    if not matches:
+        raise FileNotFoundError(f"No {filename} under {root / source}. Run forge ingest first.")
+    return matches[-1]
+
+
+def uniis_from_ndc(path: Path) -> list[str]:
+    """All distinct UNII codes that openFDA attached to the NDC records in one file."""
+    records = json.loads(path.read_text(encoding="utf-8")).get("results", [])
+    codes = {unii for r in records for unii in r.get("openfda", {}).get("unii", [])}
+    return sorted(codes)
