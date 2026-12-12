@@ -23,7 +23,11 @@ INDEX = {
 
 @pytest.mark.parametrize(
     ("raw", "value", "unit", "per"),
-    [("5 mg/1", 5.0, "mg", "1"), (".5 mg/1", 0.5, "mg", "1"), ("25 kg/25kg", 25.0, "kg", "25kg")],
+    [
+        ("5 mg/1", 5.0, "mg", "1"),
+        (".5 mg/1", 0.5, "mg", "1"),
+        ("25 kg/25kg", 25.0, "kg", "25kg"),
+    ],
 )
 def test_parse_strength(raw: str, value: float, unit: str, per: str) -> None:
     s = parse_strength(raw)
@@ -40,10 +44,18 @@ def test_match_ingredient_roles() -> None:
     assert match_ingredient("Apixaban", INDEX, SUBSTANCES).role == "active"
 
     salt = match_ingredient("sitagliptin  phosphate", INDEX, SUBSTANCES)
-    assert (salt.role, salt.substance, salt.unii) == ("salt", "sitagliptin", "TS63EW8X6F")
+    assert (salt.role, salt.substance, salt.unii) == (
+        "salt",
+        "sitagliptin",
+        "TS63EW8X6F",
+    )
 
     partner = match_ingredient("METFORMIN HYDROCHLORIDE", INDEX, SUBSTANCES)
-    assert (partner.role, partner.substance, partner.unii) == ("partner", None, "786Z46389E")
+    assert (partner.role, partner.substance, partner.unii) == (
+        "partner",
+        None,
+        "786Z46389E",
+    )
 
 
 def test_match_ingredient_fuzzy() -> None:
@@ -74,7 +86,11 @@ def test_fda_to_products_keeps_and_quarantines() -> None:
 
     assert len(products) == 1
     p = products[0]
-    assert (p.product_id, p.dose_form, p.route) == ("US:0003-0894", "Film-coated tablet", "ORAL")
+    assert (p.product_id, p.dose_form, p.route) == (
+        "US:0003-0894",
+        "Film-coated tablet",
+        "ORAL",
+    )
     assert p.ingredients[0].unii == "3Z9Y7UWC1J"
     assert [q.reason for q in quarantine] == [
         "product type BULK INGREDIENT",
@@ -82,11 +98,24 @@ def test_fda_to_products_keeps_and_quarantines() -> None:
     ]
 
 
+def test_fda_unmapped_dose_form_is_quarantined() -> None:
+    records = [fda_record("HUMAN PRESCRIPTION DRUG", "PATCH", "5 mg/1")]
+    products, quarantine = fda_to_products(records, INDEX, SUBSTANCES, "f.json", "snap")
+
+    assert products == []
+    assert quarantine[0].reason == "unmapped dose form PATCH"
+
+
 def test_ema_to_products_splits_combinations_and_filters_status() -> None:
     df = pd.DataFrame(
         {
             "Category": ["Human", "Human", "Veterinary", "Human"],
-            "Name of medicine": ["Janumet", "Old product", "Vet product", "No substance"],
+            "Name of medicine": [
+                "Janumet",
+                "Old product",
+                "Vet product",
+                "No substance",
+            ],
             "EMA product number": [
                 "EMEA/H/C/000861",
                 "EMEA/H/C/000001",
@@ -100,7 +129,12 @@ def test_ema_to_products_splits_combinations_and_filters_status() -> None:
                 "apixaban",
                 None,
             ],
-            "Marketing authorisation developer / applicant / holder": ["MSD", "X", "Y", "Z"],
+            "Marketing authorisation developer / applicant / holder": [
+                "MSD",
+                "X",
+                "Y",
+                "Z",
+            ],
         }
     )
     products, quarantine = ema_to_products(df, INDEX, SUBSTANCES, "m.xlsx", "snap")
@@ -110,14 +144,23 @@ def test_ema_to_products_splits_combinations_and_filters_status() -> None:
     assert janumet.is_combination
     assert [i.role for i in janumet.ingredients] == ["salt", "partner"]
     assert janumet.dose_form is None
-    assert sorted(q.reason for q in quarantine) == ["status Withdrawn", "veterinary medicine"]
+    assert sorted(q.reason for q in quarantine) == [
+        "status Withdrawn",
+        "veterinary medicine",
+    ]
 
 
 def test_load_substance_index_skips_manifest(tmp_path: Path) -> None:
     folder = tmp_path / "apixaban" / "20261212T000000Z"
     folder.mkdir(parents=True)
-    record = {"unii": "3Z9Y7UWC1J", "names": [{"name": "Apixaban"}, {"name": "BMS-562247"}]}
+    record = {
+        "unii": "3Z9Y7UWC1J",
+        "names": [{"name": "Apixaban"}, {"name": "BMS-562247"}],
+    }
     (folder / "3Z9Y7UWC1J.json").write_text(json.dumps({"results": [record]}))
     (folder / "manifest.json").write_text(json.dumps({"sha256": "abc"}))
 
-    assert load_substance_index(tmp_path) == {"APIXABAN": "3Z9Y7UWC1J", "BMS-562247": "3Z9Y7UWC1J"}
+    assert load_substance_index(tmp_path) == {
+        "APIXABAN": "3Z9Y7UWC1J",
+        "BMS-562247": "3Z9Y7UWC1J",
+    }
