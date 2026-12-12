@@ -1,6 +1,8 @@
 """Command-line entry point: forge ingest ema | fda | substances."""
 
 import json
+from collections import Counter
+from pathlib import Path
 
 import typer
 
@@ -9,6 +11,13 @@ from forge.config import (
     OPENFDA_NDC_URL,
     OPENFDA_SUBSTANCE_URL,
     SUBSTANCES,
+)
+from forge.harmonise import (
+    ema_to_products,
+    fda_to_products,
+    load_substance_index,
+    read_ema,
+    write_jsonl,
 )
 from forge.ingest import latest_snapshot, snapshot, uniis_from_ndc
 
@@ -56,3 +65,32 @@ def ingest_substances() -> None:
                 f"substances/{substance}", OPENFDA_SUBSTANCE_URL, f"{unii}.json", params=params
             )
             typer.echo(f"Saved {path}")
+
+
+@app.command()
+def harmonise() -> None:
+    """Map the newest EMA and openFDA snapshots into canonical products."""
+    index = load_substance_index(Path("data/raw/substances"))
+    typer.echo(f"Substance registry: {len(index)} names")
+
+    ema_path = latest_snapshot("ema", "medicines.xlsx")
+    products, quarantine = ema_to_products(
+        read_ema(ema_path), index, SUBSTANCES, str(ema_path), ema_path.parent.name
+    )
+    for substance in SUBSTANCES:
+        path = latest_snapshot(f"openfda/{substance}", "ndc.json")
+        records = json.loads(path.read_text(encoding="utf-8"))["results"]
+        p, q = fda_to_products(records, index, SUBSTANCES, str(path), path.parent.name)
+        products += p
+        quarantine += q
+
+    # the same NDC can appear in several substance files (combination products)
+    unique = {p.product_id: p for p in products}
+    write_jsonl(Path("data/staging/products.jsonl"), list(unique.values()))
+    quarantine = list({(q.record_id, q.reason): q for q in quarantine}.values())
+    write_jsonl(Path("data/staging/quarantine.jsonl"), quarantine)
+
+    typer.echo(f"Products: {Counter(p.region for p in unique.values())}")
+    typer.echo(f"Quarantined: {len(quarantine)}")
+    for reason, n in Counter(q.reason for q in quarantine).most_common():
+        typer.echo(f"  {n:4d}  {reason}")
