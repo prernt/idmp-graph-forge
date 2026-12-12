@@ -31,8 +31,8 @@ FDA_DOSE_FORMS = {
     "TABLET, FILM COATED, EXTENDED RELEASE": "Prolonged-release tablet",
     "CAPSULE": "Capsule",
     "GRANULE, FOR SUSPENSION": "Granules for oral suspension",
-    "FOR SUSPENSION": "Granules for oral suspension",
-    "SOLUTION": "Oral solution",
+    "FOR SUSPENSION": "Granules for oral suspension",  # 70748-355, Lupin rivaroxaban granule, oral
+    "SOLUTION": "Oral solution",  # 24338-017, Brynovin sitagliptin, oral
 }
 
 STRENGTH = re.compile(
@@ -74,7 +74,15 @@ def load_substance_index(root: Path) -> SubstanceIndex:
 def match_ingredient(
     name: str, index: SubstanceIndex, substances: list[str]
 ) -> Ingredient:
-    """Find the UNII (registry name, then fuzzy) and which in-scope substance it belongs to."""
+    """Find the UNII (registry name, then fuzzy) and the ingredient's role.
+
+    The role is decided from UNII codes, not from the text alone:
+    - active: same UNII as the in-scope substance itself
+    - salt: a different registered substance whose name contains ours
+      (e.g. SITAGLIPTIN PHOSPHATE), i.e. a salt or solvate
+    - partner: a registered substance that is not ours (e.g. METFORMIN HYDROCHLORIDE)
+    - unverified: no UNII found, so the role can't be confirmed and needs review
+    """
     norm = normalise_name(name)
     unii = index.get(norm)
     method: MatchMethod = "registry" if unii else "none"
@@ -85,9 +93,11 @@ def match_ingredient(
 
     substance = next((s for s in substances if s.upper() in norm), None)
     role: Role
-    if substance is None:
+    if unii is None:
+        role = "unverified"
+    elif substance is None:
         role = "partner"
-    elif norm == substance.upper():
+    elif unii == index.get(substance.upper()):
         role = "active"
     else:
         role = "salt"
@@ -126,10 +136,12 @@ def fda_to_products(
         prov = Provenance(
             source="openfda_ndc", file=file, snapshot=snapshot, record_id=record_id
         )
-        if rec.get("dosage_form") == "KIT":
-            quarantine.append(quarantine_record("US", "out_of_scope", "kit (multi-part pack)", prov))
-            continue
 
+        if rec.get("dosage_form") == "KIT":
+            quarantine.append(
+                quarantine_record("US", "out_of_scope", "kit (multi-part pack)", prov)
+            )
+            continue
         if rec.get("product_type") != "HUMAN PRESCRIPTION DRUG":
             quarantine.append(
                 quarantine_record(
@@ -160,7 +172,6 @@ def fda_to_products(
 
         form_raw = rec.get("dosage_form")
         form = FDA_DOSE_FORMS.get(form_raw or "")
-        
         if form is None:
             quarantine.append(
                 quarantine_record(
@@ -205,10 +216,10 @@ def ema_to_products(
     """EMA rows mentioning an in-scope substance -> products. Only authorised human medicines."""
     products: list[MedicinalProduct] = []
     quarantine: list[QuarantineRecord] = []
+    # fillna first: rows with an empty substance cell (e.g. some veterinary entries) are NaN
     active = df["Active substance"].fillna("").astype(str).str.lower()
     pattern = "|".join(re.escape(s) for s in substances)
     in_scope = df[active.str.contains(pattern, regex=True)]
-
 
     for _, row in in_scope.iterrows():
         record_id = str(row["EMA product number"])
