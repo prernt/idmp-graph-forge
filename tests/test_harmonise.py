@@ -58,6 +58,12 @@ def test_match_ingredient_roles() -> None:
     )
 
 
+def test_match_ingredient_unregistered_name_is_unverified() -> None:
+    # contains "rivaroxaban" but is not a registered salt: must not be called a salt
+    ing = match_ingredient("RIVAROXABAN GRANULE", INDEX, ["rivaroxaban"])
+    assert (ing.role, ing.substance, ing.unii) == ("unverified", "rivaroxaban", None)
+
+
 def test_match_ingredient_fuzzy() -> None:
     typo = match_ingredient("SITAGLIPTIN PHOSPHAT", INDEX, SUBSTANCES)
     assert (typo.unii, typo.match_method) == ("TS63EW8X6F", "fuzzy")
@@ -143,6 +149,7 @@ def test_ema_to_products_splits_combinations_and_filters_status() -> None:
     janumet = products[0]
     assert janumet.is_combination
     assert [i.role for i in janumet.ingredients] == ["salt", "partner"]
+    assert [i.unii for i in janumet.ingredients] == ["TS63EW8X6F", "786Z46389E"]
     assert janumet.dose_form is None
     assert sorted(q.reason for q in quarantine) == [
         "status Withdrawn",

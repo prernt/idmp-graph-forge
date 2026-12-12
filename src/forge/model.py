@@ -9,7 +9,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 Region = Literal["EU", "US"]
-Role = Literal["active", "salt", "partner"]
+Role = Literal["active", "salt", "partner", "unverified"]
 MatchMethod = Literal["registry", "fuzzy", "none"]
 
 
