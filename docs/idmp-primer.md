@@ -1,7 +1,8 @@
 # IDMP primer
 
-Notes from mapping public EMA and openFDA data toward the ISO IDMP model.
-Numbers come from `notebooks/01_explore_raw_data.ipynb`, run on snapshots taken 10 to 12 December 2026.
+Notes from mapping public EMA and openFDA data to the ISO IDMP model.
+Numbers come from `notebooks/01_explore_raw_data.ipynb`, `notebooks/02_query_graph.ipynb` and the
+pipeline commands, run on snapshots taken 10 to 12 December 2026.
 
 ## Medicinal product vs pharmaceutical product
 
@@ -43,7 +44,7 @@ EU products by substance (all statuses):
 ## Substance identifiers (UNII)
 
 The pipeline collects every UNII that openFDA attaches to the NDC records, then downloads
-each one from the FDA substance registry. The 5 substances lead to 15 UNII codes:
+each one from the FDA substance registry. The 5 substances lead to 15 UNII codes and 219 names:
 
 | Searched for | The substance itself | Salt or solvate of it | Combination partner |
 | --- | --- | --- | --- |
@@ -60,6 +61,22 @@ What this shows:
   several combination products. Matching on names alone would get both of these wrong.
 - The apixaban registry record alone lists 16 names for the same substance.
 
+### Ingredients without a UNII
+
+6 EU ingredients have no UNII, because the reference list is built from US data only:
+
+| EU product | Ingredient as written by EMA | Why there is no UNII |
+| --- | --- | --- |
+| Sitagliptin Accord | sitagliptin hydrochloride | salt not used by any US product |
+| Sitagliptin / Metformin hydrochloride Mylan | sitagliptin hydrochloride monohydrate | salt not used by any US product |
+| Sitagliptin SUN | sitagliptin fumarate | salt not used by any US product |
+| Sitagliptin / Metformin hydrochloride Sun | sitagliptin fumarate | salt not used by any US product |
+| Synjardy | metformin | EMA names the base, US products name the salt (hydrochloride) |
+| Qtern | saxagliptin | EMA names the base, US products name the salt (hydrochloride dihydrate) |
+
+The pipeline labels these ingredients **unverified** instead of guessing a role. Closing the gap
+needs an EU substance reference such as EMA SPOR, which is what Accurids Hub uses alongside FDA GSRS.
+
 ## What the raw data shows
 
 ### openFDA (US)
@@ -67,7 +84,13 @@ What this shows:
   human prescription drugs; 43 are bulk ingredients and 6 are for further processing.
 - Strength is a free-text string. Apixaban alone has 13 distinct strings: doses like `5 mg/1`
   (5 mg per tablet), bulk amounts like `1 kg/kg` and `25 kg/25kg`, and `.5 mg/1` with no
-  leading zero. One prescription kit has no strength at all.
+  leading zero.
+- Strengths use different denominators: per tablet (`5 mg/1`), per volume (Brynovin,
+  `25 mg/mL`) and per bottle (Lupin rivaroxaban granules, `155 mg/1`). Only strengths with the
+  same denominator can be compared.
+- Brynovin's generic name says "sitagliptin hydrochloride", but its ingredient is listed as
+  "SITAGLIPTIN": the strength is expressed as the base substance. This is why IDMP separates
+  the substance from the moiety.
 - UNII codes are attached almost only to finished prescription products. Bulk records
   have to be matched by name.
 - Brand names vary in case: `Apixaban` and `apixaban` are the same value.
@@ -78,6 +101,7 @@ What this shows:
 ### EMA (EU)
 - 2,767 rows: 2,365 human and 402 veterinary. Only 1,885 are authorised. The rest are withdrawn,
   refused, lapsed, expired, revoked or suspended.
+- Some rows have an empty "Active substance" cell, which the pipeline has to handle.
 - The active substance is often a salt: `sitagliptin fumarate`, `dapagliflozin propanediol
   monohydrate`.
 - Combination products list several substances separated by `;`, for example
@@ -86,9 +110,42 @@ What this shows:
   not the product composition. Those fields are in the product information (SmPC) documents,
   linked from the `Medicine URL` column.
 
-## Open questions for the next milestone
-- Count only authorised human medicines in the EU numbers.
-- Give each UNII one role: the substance itself, a salt or solvate of it, or a combination partner.
-- Handle combination products by storing every ingredient, but match single-ingredient products first.
-- Map FDA dose-form wording to EU wording.
-- Choose the IDMP-O classes and properties for product, ingredient, strength and dose form.
+## Harmonisation results (`forge harmonise`)
+
+| Result | Count |
+| --- | --- |
+| US products | 316 |
+| EU products (authorised, human) | 28 |
+| Quarantined: bulk ingredient | 200 |
+| Quarantined: drug for further processing | 65 |
+| Quarantined: kit (multi-part pack) | 4 |
+| Quarantined: EU status lapsed or withdrawn | 2 |
+
+Nothing is dropped silently: every record that does not become a product is in
+`data/staging/quarantine.jsonl` with a reason.
+
+### Decisions
+
+| Decision | Reason |
+| --- | --- |
+| Keep only US `HUMAN PRESCRIPTION DRUG` records | Bulk ingredients and material for further processing are not medicines given to patients |
+| Exclude kits | Starter packs (Eliquis 30-Day Starter Pack, Xarelto, two Alembic rivaroxaban packs) list ingredients per part, not at kit level |
+| FDA `FOR SUSPENSION` -> "Granules for oral suspension" | Only product is 70748-355, Lupin rivaroxaban granule, route oral |
+| FDA `SOLUTION` -> "Oral solution" | Only product is 24338-017, Brynovin sitagliptin, route oral |
+| Ingredient role comes from UNII codes, not text | A name that contains the substance is not always a salt (raised in code review) |
+| Keep only authorised human EU medicines | PMS applies to authorised products |
+
+## Knowledge graph results (`forge build-graph`)
+
+- 9,411 triples from 344 products, **0 SHACL violations**.
+- Warnings, which are data gaps rather than errors:
+  - 28 products without a dose form (all EU)
+  - 40 ingredients without a strength (all EU; combination products have 2 ingredients)
+  - 6 ingredients without a UNII (see above)
+- The 18 US apixaban products in the graph share only 4 pharmaceutical products.
+  9 of them are "apixaban 5 mg film-coated tablet".
+
+## Open questions
+- Extract EU strength and dose form from the SmPC documents (AI extraction milestone).
+- Add an EU substance reference so the 6 unverified ingredients get a UNII.
+- Replace the project's own `forge:` properties with IDMP-O properties where they fit.

@@ -12,6 +12,7 @@ from forge.config import (
     OPENFDA_SUBSTANCE_URL,
     SUBSTANCES,
 )
+from forge.graph import build_graph, load_shapes
 from forge.harmonise import (
     ema_to_products,
     fda_to_products,
@@ -20,6 +21,8 @@ from forge.harmonise import (
     write_jsonl,
 )
 from forge.ingest import latest_snapshot, snapshot, uniis_from_ndc
+from forge.model import MedicinalProduct
+from forge.validate import check
 
 app = typer.Typer(help="IDMP Graph Forge pipeline")
 ingest_app = typer.Typer(help="Download raw source data")
@@ -41,7 +44,9 @@ def ingest_fda() -> None:
             "search": f'generic_name:"{substance}"',
             "limit": 1000,
         }
-        path = snapshot(f"openfda/{substance}", OPENFDA_NDC_URL, "ndc.json", params=params)
+        path = snapshot(
+            f"openfda/{substance}", OPENFDA_NDC_URL, "ndc.json", params=params
+        )
         results = json.loads(path.read_text(encoding="utf-8"))["meta"]["results"]
         if results["total"] > results["limit"]:
             raise RuntimeError(
@@ -62,7 +67,10 @@ def ingest_substances() -> None:
         for unii in uniis:
             params: dict[str, str | int] = {"search": f'unii:"{unii}"', "limit": 1}
             path = snapshot(
-                f"substances/{substance}", OPENFDA_SUBSTANCE_URL, f"{unii}.json", params=params
+                f"substances/{substance}",
+                OPENFDA_SUBSTANCE_URL,
+                f"{unii}.json",
+                params=params,
             )
             typer.echo(f"Saved {path}")
 
@@ -94,3 +102,27 @@ def harmonise() -> None:
     typer.echo(f"Quarantined: {len(quarantine)}")
     for reason, n in Counter(q.reason for q in quarantine).most_common():
         typer.echo(f"  {n:4d}  {reason}")
+
+
+@app.command("build-graph")
+def build_graph_command() -> None:
+    """Turn data/staging/products.jsonl into an IDMP-O graph and validate it with SHACL."""
+    lines = Path("data/staging/products.jsonl").read_text(encoding="utf-8").splitlines()
+    products = [MedicinalProduct.model_validate_json(line) for line in lines if line]
+    index = load_substance_index(Path("data/raw/substances"))
+
+    graph = build_graph(products, index, SUBSTANCES)
+    out = Path("data/graph")
+    out.mkdir(parents=True, exist_ok=True)
+    graph.serialize(out / "graph.ttl", format="turtle")
+    typer.echo(
+        f"Graph: {len(graph)} triples from {len(products)} products -> {out / 'graph.ttl'}"
+    )
+
+    conforms, report, counts = check(graph, load_shapes())
+    report.serialize(out / "shacl_report.ttl", format="turtle")
+    typer.echo(f"SHACL: {'no violations' if conforms else 'VIOLATIONS FOUND'}")
+    for (severity, message), n in counts.most_common():
+        typer.echo(f"  {n:4d}  {severity:9s} {message}")
+    if not conforms:
+        raise typer.Exit(code=1)
