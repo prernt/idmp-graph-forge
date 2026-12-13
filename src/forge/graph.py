@@ -70,8 +70,18 @@ def add_ingredient(g: Graph, product: URIRef, n: int, ing: Ingredient) -> None:
         g.add((st, RDFS.label, Literal(ing.strength.raw)))
 
 
-def add_substances(g: Graph, index: SubstanceIndex, substances: list[str]) -> None:
-    """One node per UNII. A salt points to its parent (base) substance."""
+def add_substances(
+    g: Graph,
+    index: SubstanceIndex,
+    substances: list[str],
+    labels: dict[str, str] | None = None,
+) -> None:
+    """One node per UNII. A salt points to its parent (base) substance.
+
+    The label is the registry's display name when known. Without it, the shortest
+    name is used, which can be a brand (ELIQUIS) rather than the substance.
+    """
+    labels = labels or {}
     names_by_unii: dict[str, list[str]] = {}
     for name, unii in index.items():
         names_by_unii.setdefault(unii, []).append(name)
@@ -81,7 +91,7 @@ def add_substances(g: Graph, index: SubstanceIndex, substances: list[str]) -> No
         node = substance_iri(unii)
         g.add((node, RDF.type, SUB.Substance))
         g.add((node, FORGE.unii, Literal(unii)))
-        g.add((node, RDFS.label, Literal(min(names, key=len))))
+        g.add((node, RDFS.label, Literal(labels.get(unii) or min(names, key=len))))
         for name in names:
             g.add((node, FORGE.synonym, Literal(name)))
         for substance, base_unii in base.items():
@@ -90,13 +100,16 @@ def add_substances(g: Graph, index: SubstanceIndex, substances: list[str]) -> No
 
 
 def build_graph(
-    products: list[MedicinalProduct], index: SubstanceIndex, substances: list[str]
+    products: list[MedicinalProduct],
+    index: SubstanceIndex,
+    substances: list[str],
+    labels: dict[str, str] | None = None,
 ) -> Graph:
     g = Graph()
     for prefix, ns in [("mprd", MPRD), ("sub", SUB), ("forge", FORGE), ("id", ID)]:
         g.bind(prefix, ns)
 
-    add_substances(g, index, substances)
+    add_substances(g, index, substances, labels)
     for p in products:
         node = product_iri(p)
         g.add((node, RDF.type, MPRD.MedicinalProduct))

@@ -1,0 +1,22 @@
+# Question: How many authorised products contain each substance, in the EU and in the US?
+# Why: the basic market picture. A salt (e.g. sitagliptin phosphate) is counted under its
+# parent substance by following sub:hasParentSubstance, which plain text matching can't do.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX mprd: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/>
+PREFIX sub: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/>
+PREFIX forge: <https://github.com/prernt/idmp-graph-forge/vocab#>
+
+SELECT ?substance ?region (COUNT(DISTINCT ?product) AS ?products)
+WHERE {
+  ?product a mprd:MedicinalProduct ;
+           forge:region ?region ;
+           forge:hasIngredient ?ing .
+  ?ing forge:role ?role ;
+       forge:substance ?s .
+  FILTER (?role IN ("active", "salt"))
+  OPTIONAL { ?s sub:hasParentSubstance ?parent }
+  BIND (COALESCE(?parent, ?s) AS ?base)
+  ?base rdfs:label ?substance .
+}
+GROUP BY ?substance ?region
+ORDER BY ?substance ?region

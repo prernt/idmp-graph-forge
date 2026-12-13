@@ -1,0 +1,33 @@
+# Question: Which companies hold the most products, in which regions, and for which
+# substances?
+# Why: shows who owns the data. The same company often appears under several spellings,
+# which is a matching problem of its own.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX mprd: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/>
+PREFIX sub: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/>
+PREFIX forge: <https://github.com/prernt/idmp-graph-forge/vocab#>
+
+SELECT ?holder
+       (COUNT(DISTINCT ?product) AS ?products)
+       (GROUP_CONCAT(DISTINCT ?region; SEPARATOR=", ") AS ?regions)
+       (GROUP_CONCAT(DISTINCT ?substance; SEPARATOR=", ") AS ?substances)
+WHERE {
+  ?product a mprd:MedicinalProduct ;
+           forge:region ?region ;
+           forge:holder ?org .
+  ?org rdfs:label ?holder .
+  OPTIONAL {
+    ?product forge:hasIngredient ?ing .
+    ?ing forge:role ?role ;
+         forge:substance ?s .
+    FILTER (?role IN ("active", "salt"))
+    OPTIONAL { ?s sub:hasParentSubstance ?parent }
+    BIND (COALESCE(?parent, ?s) AS ?base)
+    ?base rdfs:label ?name .
+  }
+  # only products with no linked in-scope ingredient end up here
+  BIND (COALESCE(?name, "(not linked)") AS ?substance)
+}
+GROUP BY ?holder
+ORDER BY DESC(?products) ?holder
+LIMIT 25

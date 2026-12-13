@@ -1,0 +1,22 @@
+# Question: Which pharmaceutical products (same substance, strength and dose form) are sold
+# under more than one brand or company?
+# Why: ISO 11616 groups these as one pharmaceutical product. Finding them shows duplicates
+# and generic competition that brand names hide.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX mprd: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/>
+PREFIX sub: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/>
+PREFIX forge: <https://github.com/prernt/idmp-graph-forge/vocab#>
+
+SELECT ?pharmaceutical_product
+       (COUNT(DISTINCT ?product) AS ?products)
+       (COUNT(DISTINCT ?holder) AS ?holders)
+       (GROUP_CONCAT(DISTINCT ?name; SEPARATOR=" | ") AS ?names)
+WHERE {
+  ?product forge:hasPharmaceuticalProduct ?php ;
+           rdfs:label ?name .
+  OPTIONAL { ?product forge:holder ?holder }
+  BIND (STRAFTER(STR(?php), "pharmaceutical-product/") AS ?pharmaceutical_product)
+}
+GROUP BY ?pharmaceutical_product
+HAVING (COUNT(DISTINCT ?product) > 1)
+ORDER BY DESC(?products) ?pharmaceutical_product

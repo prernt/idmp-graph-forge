@@ -1,0 +1,144 @@
+{
+  "generated_at": "2026-12-13T01:05:23Z",
+  "graph": {
+    "triples": 9411,
+    "medicinal_products": 344,
+    "pharmaceutical_products": 24,
+    "substances": 13
+  },
+  "quarantine": {
+    "total": 271,
+    "by_kind": {
+      "out_of_scope": 271
+    },
+    "by_reason": {
+      "product type BULK INGREDIENT": 200,
+      "product type DRUG FOR FURTHER PROCESSING": 65,
+      "kit (multi-part pack)": 4,
+      "status Lapsed": 1,
+      "status Withdrawn": 1
+    }
+  },
+  "shacl": {
+    "conforms": true,
+    "violations": 0,
+    "warnings": 74,
+    "by_message": [
+      {
+        "severity": "Warning",
+        "message": "strength missing (EU: to be extracted from the SmPC)",
+        "count": 40
+      },
+      {
+        "severity": "Warning",
+        "message": "dose form missing (EU: to be extracted from the SmPC)",
+        "count": 28
+      },
+      {
+        "severity": "Warning",
+        "message": "ingredient not linked to a registered substance (no UNII)",
+        "count": 6
+      }
+    ]
+  },
+  "pms_readiness": {
+    "EU": {
+      "products": 28,
+      "with_dose_form": 0.0,
+      "with_strength": 0.0,
+      "with_verified_substance": 78.6,
+      "with_pharmaceutical_product": 0.0,
+      "score": 19.6
+    },
+    "US": {
+      "products": 316,
+      "with_dose_form": 100.0,
+      "with_strength": 100.0,
+      "with_verified_substance": 100.0,
+      "with_pharmaceutical_product": 64.9,
+      "score": 91.2
+    }
+  },
+  "risks": [
+    {
+      "severity": "high",
+      "region": "EU",
+      "finding": "28 of 28 products lack a dose form (0.0% complete)",
+      "evidence": "queries/06_pms_readiness.csv"
+    },
+    {
+      "severity": "high",
+      "region": "EU",
+      "finding": "28 of 28 products lack a strength on every ingredient (0.0% complete)",
+      "evidence": "queries/06_pms_readiness.csv"
+    },
+    {
+      "severity": "high",
+      "region": "EU",
+      "finding": "28 of 28 products lack a pharmaceutical product (ISO 11616) (0.0% complete)",
+      "evidence": "queries/06_pms_readiness.csv"
+    },
+    {
+      "severity": "high",
+      "region": "EU",
+      "finding": "6 ingredient(s) not linked to a registered substance (no UNII)",
+      "evidence": "queries/05_unverified_ingredients.csv"
+    },
+    {
+      "severity": "medium",
+      "region": "US",
+      "finding": "111 of 316 products lack a pharmaceutical product (ISO 11616) (64.9% complete)",
+      "evidence": "queries/06_pms_readiness.csv"
+    }
+  ],
+  "queries": [
+    {
+      "name": "01_products_by_substance",
+      "question": "How many authorised products contain each substance, in the EU and in the US?",
+      "rows": 10,
+      "file": "queries/01_products_by_substance.csv"
+    },
+    {
+      "name": "02_eu_us_overlap",
+      "question": "Which substances are on the market in both the EU and the US, and how many",
+      "rows": 5,
+      "file": "queries/02_eu_us_overlap.csv"
+    },
+    {
+      "name": "03_shared_pharmaceutical_products",
+      "question": "Which pharmaceutical products (same substance, strength and dose form) are sold",
+      "rows": 20,
+      "file": "queries/03_shared_pharmaceutical_products.csv"
+    },
+    {
+      "name": "04_salt_forms",
+      "question": "Which salt forms are registered, which parent substance do they belong to,",
+      "rows": 4,
+      "file": "queries/04_salt_forms.csv"
+    },
+    {
+      "name": "05_unverified_ingredients",
+      "question": "Which ingredients could not be linked to a registered substance (no UNII)?",
+      "rows": 6,
+      "file": "queries/05_unverified_ingredients.csv"
+    },
+    {
+      "name": "06_pms_readiness",
+      "question": "For each region, how many products have the fields EMA PMS needs: a dose form,",
+      "rows": 2,
+      "file": "queries/06_pms_readiness.csv"
+    },
+    {
+      "name": "07_top_holders",
+      "question": "Which companies hold the most products, in which regions, and for which",
+      "rows": 25,
+      "file": "queries/07_top_holders.csv"
+    },
+    {
+      "name": "08_combination_products",
+      "question": "Which products combine an in-scope substance with a partner substance, and",
+      "rows": 123,
+      "file": "queries/08_combination_products.csv"
+    }
+  ]
+}

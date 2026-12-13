@@ -71,6 +71,19 @@ def load_substance_index(root: Path) -> SubstanceIndex:
     return index
 
 
+def load_display_names(root: Path) -> dict[str, str]:
+    """UNII -> the registry's official display name (e.g. 3Z9Y7UWC1J -> Apixaban)."""
+    names: dict[str, str] = {}
+    for path in sorted(root.glob("*/*/*.json")):
+        if path.name == "manifest.json":
+            continue
+        for rec in json.loads(path.read_text(encoding="utf-8")).get("results", []):
+            for n in rec.get("names", []):
+                if n.get("display_name"):
+                    names[rec["unii"]] = n["name"]
+    return names
+
+
 def match_ingredient(
     name: str, index: SubstanceIndex, substances: list[str]
 ) -> Ingredient:
