@@ -1,0 +1,19 @@
+# Question: Which ingredients could not be linked to a registered substance (no UNII)?
+# Why: an ingredient without a substance identifier can't be checked or reported to EMA PMS.
+# This is the work list for a data steward.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX mprd: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/>
+PREFIX sub: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/>
+PREFIX forge: <https://github.com/prernt/idmp-graph-forge/vocab#>
+
+SELECT ?region ?product_name ?ingredient ?record
+WHERE {
+  ?product a mprd:MedicinalProduct ;
+           forge:region ?region ;
+           rdfs:label ?product_name ;
+           forge:sourceRecord ?record ;
+           forge:hasIngredient ?ing .
+  ?ing rdfs:label ?ingredient .
+  FILTER NOT EXISTS { ?ing forge:substance ?s }
+}
+ORDER BY ?region ?product_name ?ingredient

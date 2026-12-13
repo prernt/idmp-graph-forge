@@ -1,0 +1,27 @@
+# Question: For each region, how many products have the fields EMA PMS needs: a dose form,
+# a strength for every ingredient, a registered substance for every ingredient, and a
+# pharmaceutical product?
+# Why: this is the headline of the data quality risk assessment.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX mprd: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/>
+PREFIX sub: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/>
+PREFIX forge: <https://github.com/prernt/idmp-graph-forge/vocab#>
+
+SELECT ?region
+       (COUNT(?product) AS ?products)
+       (SUM(?form) AS ?with_dose_form)
+       (SUM(?strength) AS ?with_strength)
+       (SUM(?verified) AS ?with_verified_substance)
+       (SUM(?php) AS ?with_pharmaceutical_product)
+WHERE {
+  ?product a mprd:MedicinalProduct ;
+           forge:region ?region .
+  BIND (IF(EXISTS { ?product forge:doseForm ?f }, 1, 0) AS ?form)
+  BIND (IF(EXISTS { ?product forge:hasIngredient ?i1 .
+                    FILTER NOT EXISTS { ?i1 mprd:hasStrength ?x } }, 0, 1) AS ?strength)
+  BIND (IF(EXISTS { ?product forge:hasIngredient ?i2 .
+                    FILTER NOT EXISTS { ?i2 forge:substance ?y } }, 0, 1) AS ?verified)
+  BIND (IF(EXISTS { ?product forge:hasPharmaceuticalProduct ?p }, 1, 0) AS ?php)
+}
+GROUP BY ?region
+ORDER BY ?region

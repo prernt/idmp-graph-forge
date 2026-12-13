@@ -1,10 +1,11 @@
-"""Command-line entry point: forge ingest ema | fda | substances."""
+"""Command-line entry point: forge ingest | harmonise | build-graph | report."""
 
 import json
 from collections import Counter
 from pathlib import Path
 
 import typer
+from rdflib import Graph
 
 from forge.config import (
     EMA_MEDICINES_URL,
@@ -16,12 +17,14 @@ from forge.graph import build_graph, load_shapes
 from forge.harmonise import (
     ema_to_products,
     fda_to_products,
+    load_display_names,
     load_substance_index,
     read_ema,
     write_jsonl,
 )
 from forge.ingest import latest_snapshot, snapshot, uniis_from_ndc
-from forge.model import MedicinalProduct
+from forge.model import MedicinalProduct, QuarantineRecord
+from forge.report import build_report, load_queries, run_query, write_csv, write_report
 from forge.validate import check
 
 app = typer.Typer(help="IDMP Graph Forge pipeline")
@@ -109,9 +112,10 @@ def build_graph_command() -> None:
     """Turn data/staging/products.jsonl into an IDMP-O graph and validate it with SHACL."""
     lines = Path("data/staging/products.jsonl").read_text(encoding="utf-8").splitlines()
     products = [MedicinalProduct.model_validate_json(line) for line in lines if line]
-    index = load_substance_index(Path("data/raw/substances"))
+    registry = Path("data/raw/substances")
+    index = load_substance_index(registry)
 
-    graph = build_graph(products, index, SUBSTANCES)
+    graph = build_graph(products, index, SUBSTANCES, load_display_names(registry))
     out = Path("data/graph")
     out.mkdir(parents=True, exist_ok=True)
     graph.serialize(out / "graph.ttl", format="turtle")
@@ -126,3 +130,30 @@ def build_graph_command() -> None:
         typer.echo(f"  {n:4d}  {severity:9s} {message}")
     if not conforms:
         raise typer.Exit(code=1)
+
+
+@app.command()
+def report() -> None:
+    """Run the SPARQL queries on the graph and write the data quality report."""
+    graph = Graph().parse(Path("data/graph/graph.ttl"))
+    lines = Path("data/staging/quarantine.jsonl").read_text(encoding="utf-8").splitlines()
+    quarantine = [QuarantineRecord.model_validate_json(line) for line in lines if line]
+    out = Path("data/reports")
+
+    queries = load_queries()
+    results = {}
+    for q in queries:
+        results[q.name] = run_query(graph, q)
+        write_csv(out / "queries" / f"{q.name}.csv", results[q.name])
+        typer.echo(f"{len(results[q.name].rows):5d} rows  {q.name}")
+
+    conforms, _, counts = check(graph, load_shapes())
+    summary = build_report(graph, queries, results, quarantine, conforms, counts)
+    write_report(out / "quality_report.json", summary)
+
+    typer.echo(f"\nPMS readiness -> {out / 'quality_report.json'}")
+    for region, values in summary["pms_readiness"].items():
+        typer.echo(f"  {region}: score {values['score']}% over {values['products']} products")
+    typer.echo("Top risks:")
+    for r in summary["risks"][:5]:
+        typer.echo(f"  [{r['severity']}] {r['region']}: {r['finding']}")

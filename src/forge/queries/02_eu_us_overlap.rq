@@ -1,0 +1,30 @@
+# Question: Which substances are on the market in both the EU and the US, and how many
+# companies hold them?
+# Why: a cross-region view is what a single global IDMP record has to reconcile.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX mprd: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/>
+PREFIX sub: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/>
+PREFIX forge: <https://github.com/prernt/idmp-graph-forge/vocab#>
+
+SELECT ?substance
+       (SUM(IF(?region = "EU", 1, 0)) AS ?eu_products)
+       (SUM(IF(?region = "US", 1, 0)) AS ?us_products)
+       (COUNT(DISTINCT ?holder) AS ?holders)
+WHERE {
+  {
+    SELECT DISTINCT ?base ?product ?region ?holder WHERE {
+      ?product a mprd:MedicinalProduct ;
+               forge:region ?region ;
+               forge:hasIngredient ?ing .
+      OPTIONAL { ?product forge:holder ?holder }
+      ?ing forge:role ?role ;
+           forge:substance ?s .
+      FILTER (?role IN ("active", "salt"))
+      OPTIONAL { ?s sub:hasParentSubstance ?parent }
+      BIND (COALESCE(?parent, ?s) AS ?base)
+    }
+  }
+  ?base rdfs:label ?substance .
+}
+GROUP BY ?substance
+ORDER BY DESC(?eu_products + ?us_products)

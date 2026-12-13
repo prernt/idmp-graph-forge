@@ -1,0 +1,27 @@
+# Question: Which products combine an in-scope substance with a partner substance, and
+# which partners are they?
+# Why: fixed-dose combinations need one ingredient record per substance. They are where
+# single-substance pipelines break.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX mprd: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/>
+PREFIX sub: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/>
+PREFIX forge: <https://github.com/prernt/idmp-graph-forge/vocab#>
+
+SELECT ?region ?product_name
+       (GROUP_CONCAT(?ingredient; SEPARATOR=" + ") AS ?ingredients)
+       (COUNT(?ing) AS ?ingredient_count)
+WHERE {
+  {
+    SELECT ?product WHERE { ?product forge:hasIngredient ?i }
+    GROUP BY ?product
+    HAVING (COUNT(?i) > 1)
+  }
+  ?product forge:region ?region ;
+           rdfs:label ?product_name ;
+           forge:hasIngredient ?ing .
+  ?ing rdfs:label ?label ;
+       forge:role ?role .
+  BIND (CONCAT(?label, " (", ?role, ")") AS ?ingredient)
+}
+GROUP BY ?region ?product ?product_name
+ORDER BY ?region ?product_name

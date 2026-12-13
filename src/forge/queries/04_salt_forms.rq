@@ -1,0 +1,22 @@
+# Question: Which salt forms are registered, which parent substance do they belong to,
+# and how many products use each one?
+# Why: ISO 11238 separates a salt from its active moiety. Mixing them up is one of the
+# most common substance errors in product data.
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX mprd: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/>
+PREFIX sub: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/>
+PREFIX forge: <https://github.com/prernt/idmp-graph-forge/vocab#>
+
+SELECT ?parent_substance ?salt_form ?unii (COUNT(DISTINCT ?product) AS ?products)
+WHERE {
+  ?salt sub:hasParentSubstance ?parent ;
+        rdfs:label ?salt_form ;
+        forge:unii ?unii .
+  ?parent rdfs:label ?parent_substance .
+  OPTIONAL {
+    ?ing forge:substance ?salt .
+    ?product forge:hasIngredient ?ing .
+  }
+}
+GROUP BY ?parent_substance ?salt_form ?unii
+ORDER BY ?parent_substance DESC(?products)
