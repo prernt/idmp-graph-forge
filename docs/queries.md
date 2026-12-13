@@ -34,9 +34,9 @@ and consistent the product data is before it goes to a regulator.
 
 ## Known limits
 
-- Pharmaceutical products are only built for single-ingredient products, so
-  combinations count as "missing" in 06. A combination needs one strength per
-  ingredient in the key. That's a good next step.
+- A combination's pharmaceutical product key lists every ingredient with its
+  strength, sorted, so "sitagliptin 50 mg + metformin 500 mg" is the same product
+  whichever order the source lists them in.
 - EU dose form and strength are empty until they are extracted from the SmPC.
 - Query 07 groups holders by exact name. "Merck Sharp & Dohme B.V." and
   "Merck Sharp & Dohme LLC" are separate rows.

@@ -27,4 +27,6 @@ WHERE {
   ?base rdfs:label ?substance .
 }
 GROUP BY ?substance
+# only substances with at least one product in each region
+HAVING (SUM(IF(?region = "EU", 1, 0)) > 0 && SUM(IF(?region = "US", 1, 0)) > 0)
 ORDER BY DESC(?eu_products + ?us_products)
