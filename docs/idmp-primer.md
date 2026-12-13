@@ -1,8 +1,8 @@
 # IDMP primer
 
 Notes from mapping public EMA and openFDA data to the ISO IDMP model.
-Numbers come from `notebooks/01_explore_raw_data.ipynb`, `notebooks/02_query_graph.ipynb` and the
-pipeline commands, run on snapshots taken 10 to 12 December 2026.
+Numbers come from `notebooks/01_explore_raw_data.ipynb` and the pipeline commands
+(`harmonise`, `build-graph`, `report`), run on snapshots taken 10 to 12 December 2026.
 
 ## Medicinal product vs pharmaceutical product
 
@@ -75,7 +75,7 @@ What this shows:
 | Qtern | saxagliptin | EMA names the base, US products name the salt (hydrochloride dihydrate) |
 
 The pipeline labels these ingredients **unverified** instead of guessing a role. Closing the gap
-needs an EU substance reference such as EMA SPOR, which is what Accurids Hub uses alongside FDA GSRS.
+needs an EU substance reference such as EMA SPOR, which IDMP data platforms use alongside FDA GSRS.
 
 ## What the raw data shows
 
@@ -137,7 +137,8 @@ Nothing is dropped silently: every record that does not become a product is in
 
 ## Knowledge graph results (`forge build-graph`)
 
-- 9,411 triples from 344 products, **0 SHACL violations**.
+- 9,552 triples from 344 products, **0 SHACL violations**.
+- 54 pharmaceutical products, including combinations (one strength per ingredient in the key).
 - Warnings, which are data gaps rather than errors:
   - 28 products without a dose form (all EU)
   - 40 ingredients without a strength (all EU; combination products have 2 ingredients)
@@ -145,7 +146,21 @@ Nothing is dropped silently: every record that does not become a product is in
 - The 18 US apixaban products in the graph share only 4 pharmaceutical products.
   9 of them are "apixaban 5 mg film-coated tablet".
 
+## Quality report results (`forge report`)
+
+- **PMS readiness: EU 19.6%, US 100%.** EU products have no dose form, strength or
+  pharmaceutical product yet; 78.6% have a UNII on every ingredient.
+- **29 pharmaceutical products are sold under more than one name.** The largest is
+  dapagliflozin 10 mg film-coated tablet: 20 products from 17 companies.
+  Sitagliptin 50 mg + metformin 1,000 mg is behind 15 products (Janumet, Zituvimet and generics).
+- **Salt forms are the norm, not the exception:** sitagliptin phosphate is in 82 products and
+  dapagliflozin propanediol in 24.
+- **121 combination products.**
+- **Company names are not consistent.** "Zydus Pharmaceuticals (USA) Inc." and
+  "Zydus Pharmaceuticals USA Inc." are the same company with 21 products each.
+
 ## Open questions
 - Extract EU strength and dose form from the SmPC documents (AI extraction milestone).
 - Add an EU substance reference so the 6 unverified ingredients get a UNII.
 - Replace the project's own `forge:` properties with IDMP-O properties where they fit.
+- Match company name variants to one organisation (EMA SPOR OMS).

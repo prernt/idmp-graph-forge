@@ -5,10 +5,10 @@ US (openFDA) into an RDF knowledge graph aligned with the ISO IDMP Ontology (IDM
 mini **data quality risk assessment**: how ready is this data for EMA's Product Management Service
 (PMS)?
 
-![Dashboard](docs/dashboard.png)
+**Live dashboard:** https://idmp-graph-forge.streamlit.app · 
+**One-page report:** [quality_report.html](data/reports/quality_report.html)
 
-> Status: milestones 1 to 5 done (ingestion, harmonisation, knowledge graph, SPARQL quality
-> report, dashboard). Next: extract EU strength and dose form from the SmPC documents.
+![Dashboard](docs/dashboard.png)
 
 ## Findings
 
