@@ -1,24 +1,36 @@
 # IDMP Graph Forge
 
 A small, tested data pipeline that turns public medicinal product data from the EU (EMA) and the
-US (openFDA) into an RDF knowledge graph aligned with the ISO IDMP Ontology (IDMP-O), and measures
-how much harmonisation the raw data needed.
+US (openFDA) into an RDF knowledge graph aligned with the ISO IDMP Ontology (IDMP-O), then runs a
+mini **data quality risk assessment**: how ready is this data for EMA's Product Management Service
+(PMS)?
 
-> Status: milestones 1 to 3 done (ingestion, harmonisation, knowledge graph).
-> Next: SPARQL queries and quality report, then the dashboard.
+![Dashboard](docs/dashboard.png)
 
-## Findings so far
+> Status: milestones 1 to 5 done (ingestion, harmonisation, knowledge graph, SPARQL quality
+> report, dashboard). Next: extract EU strength and dose form from the SmPC documents.
 
-- **344 products** (316 US, 28 EU) for 5 substances, built into **9,411 triples with 0 SHACL violations**.
+## Findings
+
+- **PMS readiness: EU 19.6%, US 100%.** Readiness is the share of products with a dose form, a
+  strength on every ingredient, a UNII on every ingredient and a pharmaceutical product (ISO 11616).
+- **344 products** (316 US, 28 EU) for 5 substances, built into **9,552 triples with 0 SHACL violations**.
 - **271 US and EU records quarantined with a reason**, never dropped silently. Most are bulk
   ingredients (200) and material for further processing (65).
 - **The EMA table has no strength or dose form.** All 28 EU products lack both, which is
   why the next step extracts them from the product information (SmPC) documents.
 - **One substance, several identifiers.** Sitagliptin appears as 3 UNII codes in US data, and EU
   generics use 3 further salts (hydrochloride, hydrochloride monohydrate, fumarate) with no US UNII.
-- **18 US apixaban products share 4 pharmaceutical products** (substance + strength + dose form).
+- **18 US apixaban products share 4 pharmaceutical products** (substance + strength + dose form),
+  and **29 pharmaceutical products are sold under more than one name**.
+- **121 combination products.** Fixed-dose combinations are a large part of this market, not an
+  edge case.
+- **6 EU ingredients have no UNII**, so their substance can't be confirmed. That list is the data
+  steward's work queue.
 
-Details: [docs/idmp-primer.md](docs/idmp-primer.md) and [docs/graph-model.md](docs/graph-model.md).
+Details: [docs/idmp-primer.md](docs/idmp-primer.md), [docs/graph-model.md](docs/graph-model.md)
+and [docs/queries.md](docs/queries.md). The full report is in
+[data/reports/quality_report.json](data/reports/quality_report.json).
 
 ## What it does
 
@@ -29,6 +41,10 @@ Details: [docs/idmp-primer.md](docs/idmp-primer.md) and [docs/graph-model.md](do
    Records that fail a rule go to a quarantine file with a reason.
 3. **Build** an IDMP-O knowledge graph with stable IRIs and provenance on every product,
    validated with SHACL.
+4. **Ask** 8 business questions in SPARQL (overlap between regions, shared pharmaceutical
+   products, salt forms, missing identifiers, PMS readiness, ...). Answers are saved as CSV and
+   summed up in `quality_report.json` with a readiness score and ranked risks.
+5. **Show** it all in a Streamlit dashboard, including a tab to run your own SPARQL on the graph.
 
 ## Quick start
 
@@ -38,11 +54,14 @@ Details: [docs/idmp-primer.md](docs/idmp-primer.md) and [docs/graph-model.md](do
     uv run forge ingest substances
     uv run forge harmonise
     uv run forge build-graph
+    uv run forge report
+    uv run streamlit run app/dashboard.py
     uv run pytest
 
 ## Stack
 
-Python, uv, pandas, Pydantic, rapidfuzz, rdflib, pySHACL, Typer, pytest, ruff, mypy, GitHub Actions.
+Python, uv, pandas, Pydantic, rapidfuzz, rdflib, SPARQL, pySHACL, Typer, Streamlit, Altair,
+pytest, ruff, mypy, GitHub Actions.
 
 ## Data sources and licences
 
