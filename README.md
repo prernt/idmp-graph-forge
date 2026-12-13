@@ -1,12 +1,13 @@
 # IDMP Graph Forge
 
+![CI](https://github.com/prernt/idmp-graph-forge/actions/workflows/ci.yml/badge.svg)
+
 A small, tested data pipeline that turns public medicinal product data from the EU (EMA) and the
 US (openFDA) into an RDF knowledge graph aligned with the ISO IDMP Ontology (IDMP-O), then runs a
 mini **data quality risk assessment**: how ready is this data for EMA's Product Management Service
 (PMS)?
 
-**Live dashboard:** https://idmp-graph-forge.streamlit.app · 
-**One-page report:** [quality_report.html](data/reports/quality_report.html)
+**Live dashboard:** https://idmp-graph-forge.streamlit.app · **One-page report:** [quality_report.html](https://htmlpreview.github.io/?https://github.com/prernt/idmp-graph-forge/blob/main/data/reports/quality_report.html)
 
 ![Dashboard](docs/dashboard.png)
 
