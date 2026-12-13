@@ -71,4 +71,4 @@ pytest, ruff, mypy, GitHub Actions.
 - IDMP Ontology (Pistoia Alliance): https://spec.pistoiaalliance.org/idmp/ontology/
 
 This project uses public data only, for learning and demonstration.
-It is not affiliated with EMA, FDA, the Pistoia Alliance or any company.
+It is not affiliated with EMA, FDA or any company.
