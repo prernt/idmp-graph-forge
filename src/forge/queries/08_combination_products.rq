@@ -11,10 +11,19 @@ SELECT ?region ?product_name
        (GROUP_CONCAT(?ingredient; SEPARATOR=" + ") AS ?ingredients)
        (COUNT(?ing) AS ?ingredient_count)
 WHERE {
-  {
-    SELECT ?product WHERE { ?product forge:hasIngredient ?i }
-    GROUP BY ?product
-    HAVING (COUNT(?i) > 1)
+  ?product a mprd:MedicinalProduct .
+  # at least one in-scope ingredient (active or salt) ...
+  FILTER EXISTS {
+    ?product forge:hasIngredient ?own .
+    ?own forge:role ?own_role .
+    FILTER (?own_role IN ("active", "salt"))
+  }
+  # ... and at least one other substance: a partner, or an unverified name that
+  # may be one (e.g. "metformin" in the EU table has no UNII yet)
+  FILTER EXISTS {
+    ?product forge:hasIngredient ?other .
+    ?other forge:role ?other_role .
+    FILTER (?other_role IN ("partner", "unverified"))
   }
   ?product forge:region ?region ;
            rdfs:label ?product_name ;

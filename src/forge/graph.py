@@ -37,17 +37,22 @@ def substance_iri(unii: str) -> URIRef:
 
 
 def pharmaceutical_product_iri(p: MedicinalProduct) -> URIRef | None:
-    """Same substance + strength + dose form -> same IRI, whatever the brand or region.
+    """Same substances + strengths + dose form -> same IRI, whatever the brand or region.
 
-    Only for single-ingredient products where all three parts are known.
+    A combination gets one part per ingredient, sorted, so the order on the label
+    doesn't matter: 'metformin...-500mg-per-1-sitagliptin-50mg-per-1-film-coated-tablet'.
+    Returns None when the dose form, a strength or a substance is unknown.
     """
-    if p.is_combination or p.dose_form is None:
+    if p.dose_form is None:
         return None
-    ing = p.ingredients[0]
-    if ing.substance is None or ing.strength is None:
-        return None
-    s = ing.strength
-    key = f"{ing.substance}-{s.value:g}{s.unit}-per-{s.per}-{p.dose_form}"
+    parts = []
+    for ing in p.ingredients:
+        name = ing.substance or (ing.name if ing.unii else None)
+        if name is None or ing.strength is None:
+            return None
+        s = ing.strength
+        parts.append(f"{name}-{s.value:g}{s.unit}-per-{s.per}")
+    key = "-".join(sorted(parts)) + f"-{p.dose_form}"
     return ID[f"pharmaceutical-product/{slug(key).lower()}"]
 
 

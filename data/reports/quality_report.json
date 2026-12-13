@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-13T01:05:23Z",
+  "generated_at": "2026-12-13T12:40:35Z",
   "graph": {
-    "triples": 9411,
+    "triples": 9552,
     "medicinal_products": 344,
-    "pharmaceutical_products": 24,
+    "pharmaceutical_products": 54,
     "substances": 13
   },
   "quarantine": {
@@ -55,8 +55,8 @@
       "with_dose_form": 100.0,
       "with_strength": 100.0,
       "with_verified_substance": 100.0,
-      "with_pharmaceutical_product": 64.9,
-      "score": 91.2
+      "with_pharmaceutical_product": 100.0,
+      "score": 100.0
     }
   },
   "risks": [
@@ -83,12 +83,6 @@
       "region": "EU",
       "finding": "6 ingredient(s) not linked to a registered substance (no UNII)",
       "evidence": "queries/05_unverified_ingredients.csv"
-    },
-    {
-      "severity": "medium",
-      "region": "US",
-      "finding": "111 of 316 products lack a pharmaceutical product (ISO 11616) (64.9% complete)",
-      "evidence": "queries/06_pms_readiness.csv"
     }
   ],
   "queries": [
@@ -107,7 +101,7 @@
     {
       "name": "03_shared_pharmaceutical_products",
       "question": "Which pharmaceutical products (same substance, strength and dose form) are sold",
-      "rows": 20,
+      "rows": 29,
       "file": "queries/03_shared_pharmaceutical_products.csv"
     },
     {
@@ -137,7 +131,7 @@
     {
       "name": "08_combination_products",
       "question": "Which products combine an in-scope substance with a partner substance, and",
-      "rows": 123,
+      "rows": 121,
       "file": "queries/08_combination_products.csv"
     }
   ]

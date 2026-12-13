@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from rdflib import Graph
 
-from forge.graph import build_graph
+from forge.graph import build_graph, pharmaceutical_product_iri
 from forge.model import Ingredient, MedicinalProduct, Provenance, Strength
 from forge.report import (
     QueryResult,
@@ -140,6 +140,42 @@ def test_products_by_substance_counts_salts_under_parent(graph: Graph) -> None:
     }
 
 
+def test_overlap_leaves_out_single_region_substances(graph: Graph) -> None:
+    # sitagliptin is only on the US side of the test data
+    names = {r["substance"] for r in rows(graph, "02_eu_us_overlap")}
+    assert names == {"Apixaban"}
+
+
+def test_combination_gets_a_pharmaceutical_product_in_any_order() -> None:
+    janumet = PRODUCTS[2]
+    flipped = janumet.model_copy(
+        update={"product_id": "US:4", "ingredients": janumet.ingredients[::-1]}
+    )
+    php = pharmaceutical_product_iri(janumet)
+    assert php is not None and php == pharmaceutical_product_iri(flipped)
+    assert str(php).endswith(
+        "metformin-hydrochloride-500mg-per-1-sitagliptin-50mg-per-1-film-coated-tablet"
+    )
+
+
+def test_combination_needs_a_partner() -> None:
+    two_actives = product(
+        "US:9",
+        "NOT A COMBO",
+        "X",
+        FCT,
+        [
+            ing("APIXABAN", "active", "3Z9Y7UWC1J", 5),
+            ing("SITAGLIPTIN", "active", "QFP0P1DV7Z", 50),
+        ],
+    )
+    g = build_graph([two_actives, PRODUCTS[2]], INDEX, SUBSTANCES, LABELS)
+    names = [
+        r["product_name"] for r in run_query(g, QUERIES["08_combination_products"]).rows
+    ]
+    assert names == ["JANUMET"]
+
+
 def test_eu_us_overlap(graph: Graph) -> None:
     apixaban = next(
         r for r in rows(graph, "02_eu_us_overlap") if r["substance"] == "Apixaban"
@@ -176,8 +212,7 @@ def test_pms_readiness(graph: Graph) -> None:
     assert ready["EU"]["with_dose_form"] == 0.0
     assert ready["EU"]["with_verified_substance"] == 50.0
     assert ready["US"]["with_strength"] == 100.0
-    # combinations are not grouped into a pharmaceutical product yet
-    assert ready["US"]["with_pharmaceutical_product"] == pytest.approx(66.7)
+    assert ready["US"]["with_pharmaceutical_product"] == 100.0
 
 
 def test_top_holders_and_combinations(graph: Graph) -> None:

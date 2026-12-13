@@ -1,19 +1,28 @@
 pharmaceutical_product,products,holders,names
 dapagliflozin-10mg-per-1-film-coated-tablet,20,17,FARXIGA | DAPAGLIFLOZIN | Dapagliflozin
 dapagliflozin-5mg-per-1-film-coated-tablet,19,16,FARXIGA | DAPAGLIFLOZIN | Dapagliflozin
+metformin-hydrochloride-1000mg-per-1-sitagliptin-50mg-per-1-film-coated-tablet,15,13,JANUMET | Sitagliptin and Metformin Hydrochloride | Sitagliptin and metformin hydrochloride | SITAGLIPTIN AND METFORMIN HYDROCHLORIDE | Sitagliptin and Metformin HCl | ZITUVIMET
+metformin-hydrochloride-500mg-per-1-sitagliptin-50mg-per-1-film-coated-tablet,15,13,JANUMET | Sitagliptin and Metformin Hydrochloride | Sitagliptin and metformin hydrochloride | SITAGLIPTIN AND METFORMIN HYDROCHLORIDE | Sitagliptin and Metformin HCl | ZITUVIMET
 rivaroxaban-2.5mg-per-1-film-coated-tablet,14,14,Rivaroxaban | RIVAROXABAN | XARELTO
 sitagliptin-100mg-per-1-film-coated-tablet,14,13,JANUVIA | Sitagliptin | Sitagliptin Phosphate | sitagliptin | SITAGLIPTIN
 sitagliptin-50mg-per-1-film-coated-tablet,14,13,JANUVIA | Sitagliptin | Sitagliptin Phosphate | sitagliptin | SITAGLIPTIN
 sitagliptin-25mg-per-1-film-coated-tablet,13,12,JANUVIA | Sitagliptin | Sitagliptin Phosphate | sitagliptin | SITAGLIPTIN
 dapagliflozin-10mg-per-1-tablet,11,9,DAPAGLIFLOZIN | Dapagliflozin | dapagliflozin
 dapagliflozin-5mg-per-1-tablet,10,8,DAPAGLIFLOZIN | Dapagliflozin | dapagliflozin
+metformin-hydrochloride-1000mg-per-1-dapagliflozin-10mg-per-1-prolonged-release-tablet,10,10,XIGDUO XR | Dapagliflozin and Metformin Hydrochloride | Dapagliflozin and Metformin hydrochloride | dapagliflozin and metformin hydrochloride | DAPAGLIFLOZIN AND METFORMIN HYDROCHLORIDE
+metformin-hydrochloride-1000mg-per-1-dapagliflozin-5mg-per-1-prolonged-release-tablet,10,10,XIGDUO XR | Dapagliflozin and Metformin Hydrochloride | Dapagliflozin and Metformin hydrochloride | dapagliflozin and metformin hydrochloride | DAPAGLIFLOZIN AND METFORMIN HYDROCHLORIDE
 sitagliptin-100mg-per-1-tablet,10,6,Sitagliptin | SITAGLIPTIN | ZITUVIO
 sitagliptin-25mg-per-1-tablet,10,6,Sitagliptin | SITAGLIPTIN | ZITUVIO
 sitagliptin-50mg-per-1-tablet,10,6,Sitagliptin | SITAGLIPTIN | ZITUVIO
 apixaban-5mg-per-1-film-coated-tablet,9,8,ELIQUIS | Apixaban | apixaban
+metformin-hydrochloride-1000mg-per-1-sitagliptin-50mg-per-1-prolonged-release-tablet,9,7,JANUMET XR | Sitagliptin and Metformin Hydrochloride | Sitagliptin and Metformin hydrochloride | Sitagliptin and metformin hydrochloride | SITAGLIPTIN AND METFORMIN HYDROCHLORIDE | ZITUVIMET XR
+metformin-hydrochloride-500mg-per-1-dapagliflozin-10mg-per-1-prolonged-release-tablet,9,9,XIGDUO XR | Dapagliflozin and Metformin Hydrochloride | Dapagliflozin and Metformin hydrochloride | dapagliflozin and metformin hydrochloride | DAPAGLIFLOZIN AND METFORMIN HYDROCHLORIDE
+metformin-hydrochloride-1000mg-per-1-sitagliptin-100mg-per-1-prolonged-release-tablet,8,6,JANUMET XR | Sitagliptin and Metformin Hydrochloride | Sitagliptin and Metformin hydrochloride | Sitagliptin and metformin hydrochloride | SITAGLIPTIN AND METFORMIN HYDROCHLORIDE | ZITUVIMET XR
 rivaroxaban-10mg-per-1-film-coated-tablet,8,7,Xarelto | Rivaroxaban | RIVAROXABAN | rivaroxaban
 rivaroxaban-20mg-per-1-film-coated-tablet,8,7,Xarelto | Rivaroxaban | RIVAROXABAN | XARELTO | rivaroxaban
 apixaban-2.5mg-per-1-film-coated-tablet,7,6,ELIQUIS | Apixaban | apixaban
+metformin-hydrochloride-500mg-per-1-dapagliflozin-5mg-per-1-prolonged-release-tablet,7,7,XIGDUO XR | Dapagliflozin and Metformin Hydrochloride | Dapagliflozin and Metformin hydrochloride | dapagliflozin and metformin hydrochloride | DAPAGLIFLOZIN AND METFORMIN HYDROCHLORIDE
+metformin-hydrochloride-500mg-per-1-sitagliptin-50mg-per-1-prolonged-release-tablet,7,5,JANUMET XR | Sitagliptin and Metformin Hydrochloride | Sitagliptin and Metformin hydrochloride | Sitagliptin and metformin hydrochloride | ZITUVIMET XR
 empagliflozin-25mg-per-1-film-coated-tablet,6,5,Jardiance | JARDIANCE
 rivaroxaban-15mg-per-1-film-coated-tablet,6,6,Xarelto | Rivaroxaban | RIVAROXABAN | rivaroxaban
 empagliflozin-10mg-per-1-film-coated-tablet,5,4,Jardiance | JARDIANCE
