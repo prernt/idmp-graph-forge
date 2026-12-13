@@ -1,0 +1,37 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mprd:  <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/> .
+@prefix sub:   <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11238-Substances/> .
+@prefix forge: <https://github.com/prernt/idmp-graph-forge/vocab#> .
+
+# Violations = the graph is wrong. Warnings = the data is incomplete (a PMS-readiness gap).
+
+forge:MedicinalProductShape a sh:NodeShape ;
+    sh:targetClass mprd:MedicinalProduct ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "product must have exactly one name" ] ;
+    sh:property [ sh:path forge:region ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "EU" "US" ) ;
+                  sh:message "region must be EU or US" ] ;
+    sh:property [ sh:path forge:hasIngredient ; sh:minCount 1 ;
+                  sh:message "product must have at least one ingredient" ] ;
+    sh:property [ sh:path forge:sourceFile ; sh:minCount 1 ;
+                  sh:message "product must say which raw file it came from" ] ;
+    sh:property [ sh:path forge:doseForm ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  sh:message "dose form missing (EU: to be extracted from the SmPC)" ] .
+
+forge:IngredientShape a sh:NodeShape ;
+    sh:targetClass sub:ActiveIngredientRole ;
+    sh:property [ sh:path forge:role ; sh:minCount 1 ;
+                  sh:in ( "active" "salt" "partner" "unverified" ) ;
+                  sh:message "ingredient role must be active, salt, partner or unverified" ] ;
+    sh:property [ sh:path forge:substance ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  sh:message "ingredient not linked to a registered substance (no UNII)" ] ;
+    sh:property [ sh:path mprd:hasStrength ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  sh:message "strength missing (EU: to be extracted from the SmPC)" ] .
+
+forge:StrengthShape a sh:NodeShape ;
+    sh:targetClass mprd:Strength ;
+    sh:property [ sh:path forge:value ; sh:minCount 1 ; sh:datatype xsd:decimal ;
+                  sh:minExclusive 0 ; sh:message "strength value must be a positive number" ] ;
+    sh:property [ sh:path forge:unit ; sh:minCount 1 ; sh:message "strength needs a unit" ] .
