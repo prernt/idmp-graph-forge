@@ -9,6 +9,7 @@ from another folder.
 
 import json
 import os
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +17,11 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 from rdflib import Graph
+
+try:
+    import forge  # noqa: F401
+except ImportError:  # hosted without `pip install .`: use the code in src/ directly
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from forge.report import READINESS_FIELDS, Query, load_queries, run_query
 

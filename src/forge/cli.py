@@ -22,6 +22,7 @@ from forge.harmonise import (
     read_ema,
     write_jsonl,
 )
+from forge.html_report import render_html
 from forge.ingest import latest_snapshot, snapshot, uniis_from_ndc
 from forge.model import MedicinalProduct, QuarantineRecord
 from forge.report import build_report, load_queries, run_query, write_csv, write_report
@@ -150,8 +151,10 @@ def report() -> None:
     conforms, _, counts = check(graph, load_shapes())
     summary = build_report(graph, queries, results, quarantine, conforms, counts)
     write_report(out / "quality_report.json", summary)
+    html = out / "quality_report.html"
+    html.write_text(render_html(summary, results), encoding="utf-8")
 
-    typer.echo(f"\nPMS readiness -> {out / 'quality_report.json'}")
+    typer.echo(f"\nPMS readiness -> {out / 'quality_report.json'} and {html}")
     for region, values in summary["pms_readiness"].items():
         typer.echo(f"  {region}: score {values['score']}% over {values['products']} products")
     typer.echo("Top risks:")

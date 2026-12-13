@@ -5,6 +5,7 @@ import pytest
 from rdflib import Graph
 
 from forge.graph import build_graph, pharmaceutical_product_iri
+from forge.html_report import render_html
 from forge.model import Ingredient, MedicinalProduct, Provenance, Strength
 from forge.report import (
     QueryResult,
@@ -234,3 +235,22 @@ def test_report_and_csv(graph: Graph, tmp_path: Path) -> None:
 
     write_csv(tmp_path / "x.csv", QueryResult(columns=["a"], rows=[]))
     assert (tmp_path / "x.csv").read_text(encoding="utf-8").strip() == "a"
+
+
+def test_html_report_is_self_contained_and_escaped(graph: Graph) -> None:
+    results = {name: run_query(graph, q) for name, q in QUERIES.items()}
+    report = build_report(graph, list(QUERIES.values()), results, [], True, Counter())
+    report["risks"].append(
+        {
+            "severity": "high",
+            "region": "EU",
+            "finding": "<script>x</script>",
+            "evidence": "",
+        }
+    )
+
+    page = render_html(report, results)
+
+    assert page.startswith("<!DOCTYPE html>")
+    assert "EMA PMS readiness" in page and "Sitagliptin SUN" in page
+    assert "<script>" not in page and "&lt;script&gt;" in page

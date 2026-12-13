@@ -1,0 +1,541 @@
+@prefix forge: <https://github.com/prernt/idmp-graph-forge/vocab#> .
+@prefix mprd: <https://spec.pistoiaalliance.org/idmp/ontology/ISO/ISO11615-MedicinalProducts/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms true ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-004057/ingredient/1> ;
+            sh:resultMessage "ingredient not linked to a registered substance (no UNII)" ;
+            sh:resultPath forge:substance ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b13 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-002322> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005678/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-006006> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-006643> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-003770/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-002148> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-002677/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-002322/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000910> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000944> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005279/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-003833> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000862/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000862/ingredient/2> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-002677> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000762> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-006006/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-004161> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005678/ingredient/1> ;
+            sh:resultMessage "ingredient not linked to a registered substance (no UNII)" ;
+            sh:resultPath forge:substance ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b13 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-001235> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000896/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005778/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005600/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005741> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005598/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-004057/ingredient/2> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000862> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-004162> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-004057> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-003770> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-003833/ingredient/2> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-003770/ingredient/2> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-003833/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000861/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005279> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-002148/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000896/ingredient/2> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-002672/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000861/ingredient/2> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-001235/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000762/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000896> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-004162/ingredient/2> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005778/ingredient/1> ;
+            sh:resultMessage "ingredient not linked to a registered substance (no UNII)" ;
+            sh:resultPath forge:substance ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b13 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-001234> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005741/ingredient/1> ;
+            sh:resultMessage "ingredient not linked to a registered substance (no UNII)" ;
+            sh:resultPath forge:substance ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b13 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-002672> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-001234/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-004161/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005778> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005598> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-002672/ingredient/2> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000722> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005598/ingredient/1> ;
+            sh:resultMessage "ingredient not linked to a registered substance (no UNII)" ;
+            sh:resultPath forge:substance ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b13 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000944/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-004313/ingredient/2> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000722/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-004162/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005358/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005778/ingredient/2> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005741/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005358> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005678> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-001235/ingredient/2> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-003770/ingredient/2> ;
+            sh:resultMessage "ingredient not linked to a registered substance (no UNII)" ;
+            sh:resultPath forge:substance ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b13 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-004057/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-004313/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005678/ingredient/2> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-004313> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-006643/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-005600> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000910/ingredient/1> ;
+            sh:resultMessage "strength missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath mprd:hasStrength ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b14 ],
+        [ a sh:ValidationResult ;
+            sh:focusNode <https://github.com/prernt/idmp-graph-forge/id/product/EU/EMEA-H-C-000861> ;
+            sh:resultMessage "dose form missing (EU: to be extracted from the SmPC)" ;
+            sh:resultPath forge:doseForm ;
+            sh:resultSeverity sh:Warning ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape _:n0a97d28f30be4fc79300842f1c1de539b7 ] .
+
+_:n0a97d28f30be4fc79300842f1c1de539b13 sh:message "ingredient not linked to a registered substance (no UNII)" ;
+    sh:minCount 1 ;
+    sh:path forge:substance ;
+    sh:severity sh:Warning .
+
+_:n0a97d28f30be4fc79300842f1c1de539b7 sh:message "dose form missing (EU: to be extracted from the SmPC)" ;
+    sh:minCount 1 ;
+    sh:path forge:doseForm ;
+    sh:severity sh:Warning .
+
+_:n0a97d28f30be4fc79300842f1c1de539b14 sh:message "strength missing (EU: to be extracted from the SmPC)" ;
+    sh:minCount 1 ;
+    sh:path mprd:hasStrength ;
+    sh:severity sh:Warning .
+

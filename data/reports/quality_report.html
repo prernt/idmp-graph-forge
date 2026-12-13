@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDMP data quality risk assessment</title><style>
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #191919;
+       max-width: 960px; margin: 40px auto; padding: 0 24px; line-height: 1.45; }
+h1 { margin-bottom: 4px; } h2 { margin-top: 40px; border-bottom: 1px solid #e5e5e5;
+     padding-bottom: 6px; }
+.muted { color: #666; font-size: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+         gap: 12px; margin: 24px 0; }
+.tile { border: 1px solid #e5e5e5; border-radius: 8px; padding: 12px 14px; }
+.tile b { display: block; font-size: 26px; } .tile span { color: #666; font-size: 13px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee;
+         vertical-align: top; }
+th { color: #666; font-weight: 600; } td.num { text-align: right; white-space: nowrap; }
+.bar { display: flex; align-items: center; gap: 6px; margin: 2px 0; font-size: 13px; }
+.bar i { display: inline-block; height: 10px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.key i { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 12px; }
+@media print { body { margin: 0; } h2 { break-after: avoid; } }
+</style></head>
+<body>
+<h1>IDMP data quality risk assessment</h1>
+<p class="muted">Public EMA and openFDA product data, mapped to the IDMP Ontology (IDMP-O),
+validated with SHACL and analysed with SPARQL. Generated 2026-12-13T20:08:51Z
+by <a href="https://github.com/prernt/idmp-graph-forge">IDMP Graph Forge</a>.</p>
+<div class="tiles"><div class="tile"><b>344</b><span>medicinal products</span></div><div class="tile"><b>54</b><span>pharmaceutical products</span></div><div class="tile"><b>13</b><span>substances</span></div><div class="tile"><b>9,552</b><span>RDF triples</span></div><div class="tile"><b>0</b><span>SHACL violations</span></div><div class="tile"><b>271</b><span>records quarantined</span></div></div>
+
+<h2>EMA PMS readiness</h2>
+<p class="muted">Share of products that have what EMA's Product Management Service needs.</p>
+<div class="tiles"><div class="tile"><b>19.6%</b><span>EU readiness, 28 products</span></div><div class="tile"><b>100.0%</b><span>US readiness, 316 products</span></div></div>
+<p class="key muted"><i style="background:#257de0"></i>EU<i style="background:#f47230"></i>US</p>
+<table><tr><th>Check</th><th>% of products</th></tr><tr><td>a dose form</td><td><div class="bar"><i style="width:0px;background:#257de0"></i>EU 0%</div><div class="bar"><i style="width:260px;background:#f47230"></i>US 100%</div></td></tr><tr><td>a strength on every ingredient</td><td><div class="bar"><i style="width:0px;background:#257de0"></i>EU 0%</div><div class="bar"><i style="width:260px;background:#f47230"></i>US 100%</div></td></tr><tr><td>a UNII on every ingredient</td><td><div class="bar"><i style="width:204px;background:#257de0"></i>EU 79%</div><div class="bar"><i style="width:260px;background:#f47230"></i>US 100%</div></td></tr><tr><td>a pharmaceutical product (ISO 11616)</td><td><div class="bar"><i style="width:0px;background:#257de0"></i>EU 0%</div><div class="bar"><i style="width:260px;background:#f47230"></i>US 100%</div></td></tr></table>
+
+<h2>Risks</h2>
+<table><tr><th>Severity</th><th>Region</th><th>Finding</th></tr><tr><td style="white-space:nowrap"><span style="color:#dc3c3d">●</span> High</td><td>EU</td><td>28 of 28 products lack a dose form (0.0% complete)</td></tr><tr><td style="white-space:nowrap"><span style="color:#dc3c3d">●</span> High</td><td>EU</td><td>28 of 28 products lack a strength on every ingredient (0.0% complete)</td></tr><tr><td style="white-space:nowrap"><span style="color:#dc3c3d">●</span> High</td><td>EU</td><td>28 of 28 products lack a pharmaceutical product (ISO 11616) (0.0% complete)</td></tr><tr><td style="white-space:nowrap"><span style="color:#dc3c3d">●</span> High</td><td>EU</td><td>6 ingredient(s) not linked to a registered substance (no UNII)</td></tr></table>
+
+<h2>Products per substance</h2>
+<p class="muted">Salts are counted under their parent substance (ISO 11238).</p>
+<table><tr><th>Substance</th><th>Products</th></tr><tr><td>Apixaban</td><td><div class="bar"><i style="width:4px;background:#257de0"></i>EU 2</div><div class="bar"><i style="width:36px;background:#f47230"></i>US 18</div></td></tr><tr><td>Dapagliflozin</td><td><div class="bar"><i style="width:12px;background:#257de0"></i>EU 6</div><div class="bar"><i style="width:195px;background:#f47230"></i>US 98</div></td></tr><tr><td>Empagliflozin</td><td><div class="bar"><i style="width:6px;background:#257de0"></i>EU 3</div><div class="bar"><i style="width:50px;background:#f47230"></i>US 25</div></td></tr><tr><td>Rivaroxaban</td><td><div class="bar"><i style="width:8px;background:#257de0"></i>EU 4</div><div class="bar"><i style="width:87px;background:#f47230"></i>US 44</div></td></tr><tr><td>Sitagliptin</td><td><div class="bar"><i style="width:18px;background:#257de0"></i>EU 9</div><div class="bar"><i style="width:260px;background:#f47230"></i>US 131</div></td></tr></table>
+
+<h2>Ingredients with no registered substance (no UNII)</h2>
+<table><tr><th>region</th><th>product name</th><th>ingredient</th><th>record</th></tr><tr><td>EU</td><td>Qtern</td><td>saxagliptin</td><td>EMEA/H/C/004057</td></tr><tr><td>EU</td><td>Sitagliptin / Metformin hydrochloride Mylan</td><td>sitagliptin hydrochloride monohydrate</td><td>EMEA/H/C/005678</td></tr><tr><td>EU</td><td>Sitagliptin / Metformin hydrochloride Sun</td><td>sitagliptin fumarate</td><td>EMEA/H/C/005778</td></tr><tr><td>EU</td><td>Sitagliptin Accord</td><td>sitagliptin hydrochloride</td><td>EMEA/H/C/005598</td></tr><tr><td>EU</td><td>Sitagliptin SUN</td><td>sitagliptin fumarate</td><td>EMEA/H/C/005741</td></tr><tr><td>EU</td><td>Synjardy</td><td>metformin</td><td>EMEA/H/C/003770</td></tr></table>
+
+<h2>Pharmaceutical products sold under more than one name</h2>
+<p class="muted">ISO 11616: same substances, strengths and dose form.</p>
+<table><tr><th>pharmaceutical product</th><th>products</th><th>holders</th><th>names</th></tr><tr><td>dapagliflozin-10mg-per-1-film-coated-tablet</td><td class="num">20</td><td class="num">17</td><td>FARXIGA | DAPAGLIFLOZIN | Dapagliflozin</td></tr><tr><td>dapagliflozin-5mg-per-1-film-coated-tablet</td><td class="num">19</td><td class="num">16</td><td>FARXIGA | DAPAGLIFLOZIN | Dapagliflozin</td></tr><tr><td>metformin-hydrochloride-1000mg-per-1-sitagliptin-50mg-per-1-film-coated-tablet</td><td class="num">15</td><td class="num">13</td><td>JANUMET | Sitagliptin and Metformin Hydrochloride | Sitagliptin and metformin hydrochloride | SITAGLIPTIN AND METFORMIN HYDROCHLORIDE | Sitagliptin and Metformin HCl | ZITUVIMET</td></tr><tr><td>metformin-hydrochloride-500mg-per-1-sitagliptin-50mg-per-1-film-coated-tablet</td><td class="num">15</td><td class="num">13</td><td>JANUMET | Sitagliptin and Metformin Hydrochloride | Sitagliptin and metformin hydrochloride | SITAGLIPTIN AND METFORMIN HYDROCHLORIDE | Sitagliptin and Metformin HCl | ZITUVIMET</td></tr><tr><td>rivaroxaban-2.5mg-per-1-film-coated-tablet</td><td class="num">14</td><td class="num">14</td><td>Rivaroxaban | RIVAROXABAN | XARELTO</td></tr><tr><td>sitagliptin-100mg-per-1-film-coated-tablet</td><td class="num">14</td><td class="num">13</td><td>JANUVIA | Sitagliptin | Sitagliptin Phosphate | sitagliptin | SITAGLIPTIN</td></tr><tr><td>sitagliptin-50mg-per-1-film-coated-tablet</td><td class="num">14</td><td class="num">13</td><td>JANUVIA | Sitagliptin | Sitagliptin Phosphate | sitagliptin | SITAGLIPTIN</td></tr><tr><td>sitagliptin-25mg-per-1-film-coated-tablet</td><td class="num">13</td><td class="num">12</td><td>JANUVIA | Sitagliptin | Sitagliptin Phosphate | sitagliptin | SITAGLIPTIN</td></tr><tr><td>dapagliflozin-10mg-per-1-tablet</td><td class="num">11</td><td class="num">9</td><td>DAPAGLIFLOZIN | Dapagliflozin | dapagliflozin</td></tr><tr><td>dapagliflozin-5mg-per-1-tablet</td><td class="num">10</td><td class="num">8</td><td>DAPAGLIFLOZIN | Dapagliflozin | dapagliflozin</td></tr></table><p class="muted">… and 19 more rows in the CSV.</p>
+
+<h2>Why records were quarantined</h2>
+<table><tr><th>Reason</th><th>Records</th></tr><tr><td>product type BULK INGREDIENT</td><td><div class="bar"><i style="width:260px;background:#257de0"></i>200</div></td></tr><tr><td>product type DRUG FOR FURTHER PROCESSING</td><td><div class="bar"><i style="width:84px;background:#257de0"></i>65</div></td></tr><tr><td>kit (multi-part pack)</td><td><div class="bar"><i style="width:5px;background:#257de0"></i>4</div></td></tr><tr><td>status Lapsed</td><td><div class="bar"><i style="width:1px;background:#257de0"></i>1</div></td></tr><tr><td>status Withdrawn</td><td><div class="bar"><i style="width:1px;background:#257de0"></i>1</div></td></tr></table>
+
+<p class="muted" style="margin-top:40px">Sources: EMA medicine data, openFDA NDC and
+Substance APIs. Public data only, for demonstration. Not affiliated with EMA, FDA or the
+Pistoia Alliance.</p>
+</body></html>

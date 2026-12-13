@@ -1,7 +1,6 @@
 .venv/
 data/raw/
 data/staging/
-data/graph/
 __pycache__/
 .mypy_cache/
 .ruff_cache/
